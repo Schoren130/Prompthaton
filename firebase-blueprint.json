@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user (student, teacher, or admin)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "requiresPasswordChange": { "type": "boolean" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "grade": { "type": "number", "description": "Current school grade" },
+        "class": { "type": "string", "description": "Class identifier (e.g., 7a)" },
+        "academicStatus": { "type": "string", "enum": ["regular", "allgemeinskurs"], "description": "Student status based on test performance" },
+        "selectedCourses": { "type": "array", "description": "Grade 7 electives or Grade 8 track" },
+        "mandatoryCourses": { "type": "array", "description": "Assigned courses like Allgemeinskurs" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Test": {
+      "title": "General Knowledge Test",
+      "description": "Gemini-generated test for a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "term": { "type": "string" },
+        "questions": { "type": "array" },
+        "answers": { "type": "object" },
+        "geminiScore": { "type": "number" },
+        "subjectScores": { 
+          "type": "object",
+          "properties": {
+            "Biology": { "type": "number" },
+            "Geography": { "type": "number" },
+            "History": { "type": "number" }
+          }
+        },
+        "geminiFeedback": { "type": "string" },
+        "teacherVerificationStatus": { "type": "string", "enum": ["pending", "verified"] },
+        "finalResult": { "type": "string", "enum": ["pass", "fail"] },
+        "assignedTeacherId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "term", "questions"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of all users in the school"
+    },
+    "tests": {
+      "schema": "Test",
+      "description": "Collection of general knowledge tests"
+    }
+  }
+}
